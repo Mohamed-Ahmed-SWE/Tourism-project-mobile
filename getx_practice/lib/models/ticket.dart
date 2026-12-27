@@ -1,3 +1,5 @@
+import '../services/config_service.dart';
+
 class Ticket {
   final String id;
   final String touristId;
@@ -89,7 +91,7 @@ class Ticket {
       attractionPrice: _parseDouble(json['price']),
       attractionRating: _parseDouble(json['rating']),
       reviewCount: _parseInt(json['reviewCount']),      attractionDescription: json['description']?.toString(),
-      attractionImage: json['image']?.toString(),
+      attractionImage: ConfigService.fullUrl(json['image']?.toString()),
       ticketTypeName: json['ticket_type']?.toString(),
       uuid: json['uuid']?.toString() ?? json['ticket_uuid']?.toString(), // Parse both uuid and ticket_uuid fields
       qrImageUrl: json['qrImageUrl']?.toString(), // Extract QR code URL from response

@@ -290,7 +290,8 @@ class AttractionDetailsScreen extends StatelessWidget {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
         title: Text('Add ${attraction.name} to Cart'),
         content: SingleChildScrollView(
           child: Column(
@@ -320,7 +321,7 @@ class AttractionDetailsScreen extends StatelessWidget {
                     lastDate: DateTime.now().add(const Duration(days: 365)),
                   );
                   if (picked != null) {
-                    selectedDate = picked;
+                    setState(() => selectedDate = picked);
                   }
                 },
               ),
@@ -336,7 +337,7 @@ class AttractionDetailsScreen extends StatelessWidget {
                     initialTime: selectedTime,
                   );
                   if (picked != null) {
-                    selectedTime = picked;
+                    setState(() => selectedTime = picked);
                   }
                 },
               ),
@@ -393,7 +394,7 @@ class AttractionDetailsScreen extends StatelessWidget {
             child: const Text('Add to Cart'),
           ),
         ],
-      ),
+      )),
     );
   }
 }

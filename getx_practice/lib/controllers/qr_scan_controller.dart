@@ -79,7 +79,7 @@ class QrScanController extends GetxController with BaseController {
       hideLoading();
       
       // Show validation result
-      _showValidationResult(validationResponse.validation);
+      await _showValidationResult(validationResponse.validation);
 
       return validationResponse;
     } catch (error) {
@@ -113,10 +113,10 @@ class QrScanController extends GetxController with BaseController {
   }
 
   /// Show validation result with appropriate styling
-  void _showValidationResult(TicketValidation validation) {
+  Future<void> _showValidationResult(TicketValidation validation) async {
     if (validation.valid) {
       // Valid ticket - show success
-      Get.dialog(
+      await Get.dialog(
         AlertDialog(
           backgroundColor: Colors.green[50],
           title: Row(
@@ -198,7 +198,7 @@ class QrScanController extends GetxController with BaseController {
       );
     } else {
       // Invalid ticket - show error
-      Get.dialog(
+      await Get.dialog(
         AlertDialog(
           backgroundColor: Colors.red[50],
           title: Row(

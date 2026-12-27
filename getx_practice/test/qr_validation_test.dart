@@ -45,6 +45,19 @@ void main() {
       expect(response.validation.message, 'Ticket validated successfully');
     });
 
+    test('The names that the server sends are read correctly', () {
+      final response = TicketValidationResponse.fromJson({
+        'valid': true,
+        'guestsAllowed': 4,
+        'guestType': 1,
+        'message': 'Valid ticket'
+      });
+
+      expect(response.validation.valid, true);
+      expect(response.validation.guestsAllowed, 4);
+      expect(response.validation.guestType, '1');
+    });
+
     test('QR code validation should work correctly', () {
       // Valid QR codes (encrypted data format)
       expect(controller.isValidQrCode('abc123def456ghi'), true);

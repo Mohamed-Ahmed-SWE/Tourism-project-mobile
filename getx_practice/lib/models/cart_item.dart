@@ -1,3 +1,5 @@
+import '../services/config_service.dart';
+
 class CartItem {
   final int id;
   final String userId;
@@ -63,7 +65,7 @@ class CartItem {
       attractionRating: json['rating']?.toDouble(),
       reviewCount: json['reviewCount'],
       attractionDescription: json['description'],
-      attractionImage: json['image'],
+      attractionImage: ConfigService.fullUrl(json['image']),
       ticketTypeName: json['ticket_type'],
       cartItemId: json['cart_item_id'] ?? json['id'],
       subtotal: json['subtotal']?.toDouble(),

@@ -26,6 +26,14 @@ class ConfigService extends GetxController {
     }
   }
   
+  /// Full address of a picture. The server sends paths such as /storage/a.jpg
+  static String? fullUrl(String? path) {
+    if (path == null || path.isEmpty) return null;
+    if (path.startsWith('http')) return path;
+    final slash = path.startsWith('/') ? '' : '/';
+    return '${instance.currentServerUrl}$slash$path';
+  }
+
   /// Get current server URL
   String get currentServerUrl => serverUrl.value;
   

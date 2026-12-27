@@ -45,14 +45,11 @@ static void intializeinterceptors() {
         request.headers.addAll(headers);
         
         print('${request.method} ${request.path}');
-        print('Token: $token');
-        print('Headers: ${request.headers}');
 
         return handler.next(request); // continue with the request
       },
 
       onResponse: (response, handler) {
-        print('${response.data}');
         if(response.data['error']== 1) throw response.data['message'];
         return handler.next(response); // continue with the response
       },      onError: (error, handler) {
