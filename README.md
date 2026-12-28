@@ -80,3 +80,12 @@ Everything is in `getx_practice/lib`:
 - Zyad Ashraf
 - Sana Elsayed
 - Ali Yassin
+
+## What I fixed in this fork
+
+- **Pictures:** the pictures of the places, articles, cart and tickets show with any server address.
+- **Loading:** the loading screen closes even when a message is open over it.
+- **Ticket check:** the staff see the number of guests and the guest type after they scan a QR code.
+- **Date and time:** the page shows the date and time that you choose.
+- **Login token:** the app no longer writes it in the log.
+- **Tests:** added tests for loading, the QR code and the ticket check.
