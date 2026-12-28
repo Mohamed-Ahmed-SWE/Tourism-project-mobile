@@ -19,8 +19,9 @@ mixin BaseController {
   }
 
   void hideLoading(){
+    // Get.back() closes an open message first and leaves the dialog on the screen
     if(Get.isDialogOpen!){
-      Get.back();
+      Get.key.currentState?.pop();
     }
   }
 

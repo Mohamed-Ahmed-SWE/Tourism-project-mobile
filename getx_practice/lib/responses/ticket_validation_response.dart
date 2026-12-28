@@ -12,8 +12,8 @@ class TicketValidationResponse {
     // Create validation object from the response data
     validation = TicketValidation.fromJson({
       'valid': json['valid'] ?? false,
-      'guests_allowed': json['guests_allowed'],
-      'guest_type': json['guest_type'],
+      'guests_allowed': json['guestsAllowed'] ?? json['guests_allowed'],
+      'guest_type': (json['guestType'] ?? json['guest_type'])?.toString(),
       'message': json['message'] ?? '',
     });
   }

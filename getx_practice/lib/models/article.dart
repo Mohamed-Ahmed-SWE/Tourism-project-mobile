@@ -15,14 +15,11 @@ class Article {
     this.createdAt,
   });
   factory Article.fromJson(Map<String, dynamic> json) {
-    final configService = ConfigService();
-    final serverUrl = configService.serverUrl;
-    
     return Article(
       id: json['id'],
       title: json['ArticleHeading'],
       body: json['ArticleBody'],
-      image: json['Img'] != null ? '$serverUrl/storage/${json['Img']}' : null,
+      image: json['Img'] != null ? ConfigService.fullUrl('/storage/${json['Img']}') : null,
       createdAt: json['created_at'],
     );
   }

@@ -1,4 +1,5 @@
 import '../models/attraction.dart';
+import '../services/config_service.dart';
 
 class AttractionResponse {
   late List<Attraction> attractions;
@@ -17,9 +18,7 @@ class AttractionResponse {
         name: item['title'],
         description: item['description'],
         location: item['location'],
-        image: item['image'] != null
-            ? 'http://10.0.2.2:8000${item['image']}'
-            : null,
+        image: ConfigService.fullUrl(item['image']),
         price: item['price']?.toString(),
         type: item['category'],
         date: item['duration'],
