@@ -73,3 +73,10 @@ Everything is in `getx_practice/lib`:
 
 - The **Register** page does not send the data yet. New users can register on the website.
 - The **Find** button on the **Book now** page does nothing yet. Use **Add to Cart**.
+
+## Team
+
+- Mohamed Ahmed
+- Zyad Ashraf
+- Sana Elsayed
+- Ali Yassin
